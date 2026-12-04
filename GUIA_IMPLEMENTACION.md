@@ -54,7 +54,11 @@ PRAGMA foreign_key_check;
 
 `.tables` lista tablas y vistas. `.schema productos` muestra la definición de la tabla (comando propio de la consola `sqlite3`). `PRAGMA foreign_key_check` debe devolver cero filas. En DB Browser, las tablas aparecen en **Examinar datos** y las consultas se escriben en **Ejecutar SQL**.
 
+<<<<<<< HEAD
 Las claves foráneas se activan por conexión y no se guardan como una preferencia permanente dentro del archivo. Por eso `PRAGMA foreign_keys = ON` aparece en los scripts y `Conexion.java` lo ejecuta cada vez que abre SQLite.
+=======
+Las claves foráneas se activan por conexión y no se guardan como una preferencia permanente dentro del archivo. Por eso `PRAGMA foreign_keys = ON` aparece en los scripts y `Database.java` lo ejecuta cada vez que abre SQLite.
+>>>>>>> be60157594d2e4b421bbe8e3d7444801f72daed7
 
 ## 5. Ejecutar consultas
 

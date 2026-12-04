@@ -12,7 +12,11 @@ POS escolar de farmacia con Java 8, Servlets, JSP/JSTL, Maven y **SQLite**. La a
 
 ## Base de datos
 
+<<<<<<< HEAD
 Los scripts están en `database/`. Al iniciar, la aplicación crea el esquema y carga los datos ficticios desde `01_crear_tablas.sql` y `02_datos_iniciales.sql`. SQLite JDBC se empaqueta con Maven. Por defecto, el archivo se guarda en `${user.dir}/farmacia-pos/farmacia.sqlite`; puede cambiarse con la propiedad Java `-Dfarmacia.db.path=ruta/archivo.sqlite`.
+=======
+Los scripts están en `database/`. Al iniciar, la aplicación crea el esquema y carga los datos ficticios desde `01_crear_tablas.sql` y `02_datos_iniciales.sql`. SQLite JDBC se empaqueta con Maven. Por defecto, el archivo se guarda en `${user.home}/farmacia-pos/farmacia.sqlite`; puede cambiarse con la propiedad Java `-Dfarmacia.db.path=ruta/archivo.sqlite`.
+>>>>>>> be60157594d2e4b421bbe8e3d7444801f72daed7
 
 La guía [GUIA_IMPLEMENTACION.md](GUIA_IMPLEMENTACION.md) explica cómo abrir esa base desde DB Browser for SQLite o `sqlite3`. [EXPLICACION_BASE_DATOS.md](EXPLICACION_BASE_DATOS.md) documenta las tablas y contiene el diagrama entidad-relación.
 
@@ -24,6 +28,7 @@ La guía [GUIA_IMPLEMENTACION.md](GUIA_IMPLEMENTACION.md) explica cómo abrir es
 4. Abre `http://localhost:8080/farmaciaPOS/`.
 
 El controlador activa `PRAGMA foreign_keys = ON` en cada conexión. El proyecto es didáctico y no incluye autenticación ni facturación electrónica.
+<<<<<<< HEAD
 
 
 ## Organización MVC sencilla
@@ -67,3 +72,5 @@ Los scripts de esquema y datos ficticios en `database/` sí se versionan: son ne
 Se retiraron las clases de ejemplo REST, configuración JPA/CDI sin uso, la fachada Database y utilidades no integradas. La dependencia Java EE completa se sustituyó por Servlet API 4.0.1. Se mantuvieron las imágenes utilizadas por las JSP y los datos locales.
 
 La inicialización solo carga datos ficticios cuando no existen usuarios. Se corrigió el cierre de conexión si falla la configuración de SQLite. Las pruebas cubren también que reiniciar no reinserte datos iniciales eliminados.
+=======
+>>>>>>> be60157594d2e4b421bbe8e3d7444801f72daed7

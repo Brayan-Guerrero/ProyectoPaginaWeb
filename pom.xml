@@ -7,6 +7,7 @@
     <packaging>war</packaging>
     <name>Farmacia POS</name>
     <properties>
+<<<<<<< HEAD
         <maven.compiler.release>8</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         </properties>
@@ -15,6 +16,18 @@
             <groupId>javax.servlet</groupId>
             <artifactId>javax.servlet-api</artifactId>
             <version>4.0.1</version>
+=======
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <failOnMissingWebXml>false</failOnMissingWebXml>
+    </properties>
+    <dependencies>
+        <dependency>
+            <groupId>javax</groupId>
+            <artifactId>javaee-api</artifactId>
+            <version>8.0</version>
+>>>>>>> be60157594d2e4b421bbe8e3d7444801f72daed7
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -27,12 +40,16 @@
             <artifactId>jstl</artifactId>
             <version>1.2</version>
         </dependency>
+<<<<<<< HEAD
         <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>5.12.2</version><scope>test</scope></dependency>
+=======
+>>>>>>> be60157594d2e4b421bbe8e3d7444801f72daed7
     </dependencies>
     <build>
         <finalName>farmaciaPOS</finalName>
         <resources>
             <resource>
+<<<<<<< HEAD
                 <directory>database</directory>
                 <targetPath>sql</targetPath>
                 <includes><include>*.sql</include></includes>
@@ -40,12 +57,27 @@
         </resources>
         <plugins>
             <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.4</version></plugin>
+=======
+                <directory>src/main/resources</directory>
+            </resource>
+            <resource>
+                <directory>database</directory>
+                <targetPath>sql</targetPath>
+            </resource>
+        </resources>
+        <plugins>
+>>>>>>> be60157594d2e4b421bbe8e3d7444801f72daed7
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.11.0</version>
                 <configuration>
+<<<<<<< HEAD
                     <release>8</release>
+=======
+                    <source>1.8</source>
+                    <target>1.8</target>
+>>>>>>> be60157594d2e4b421bbe8e3d7444801f72daed7
                 </configuration>
             </plugin>
             <plugin>

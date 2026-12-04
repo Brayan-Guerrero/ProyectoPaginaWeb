@@ -204,4 +204,8 @@ Una línea uno-a-muchos significa que un registro padre puede tener varios regis
 - `trg_detalle_descontar_lote` descuenta existencias, registra la salida y recalcula el total del ticket.
 - `trg_detalle_no_borrar` protege el historial.
 
+<<<<<<< HEAD
 SQLite aplica claves foráneas solo si se ejecuta `PRAGMA foreign_keys = ON` en cada conexión. `Conexion.java` del POS lo activa al abrir cada conexión.
+=======
+SQLite aplica claves foráneas solo si se ejecuta `PRAGMA foreign_keys = ON` en cada conexión. `Database.java` del POS lo activa al abrir cada conexión.
+>>>>>>> be60157594d2e4b421bbe8e3d7444801f72daed7
