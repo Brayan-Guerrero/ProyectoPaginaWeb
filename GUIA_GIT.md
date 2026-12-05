@@ -1,4 +1,4 @@
-﻿# Guía de Git para farmaciaPOS
+# Guía de Git para farmaciaPOS
 
 ## Diagnóstico del 4 de diciembre de 2026
 
