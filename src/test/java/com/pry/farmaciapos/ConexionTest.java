@@ -26,36 +26,9 @@ class ConexionTest {
         assertThrows(SQLException.class,Conexion::initialize);
         assertFalse(Files.exists(archivo.getParent()));
     }
-    @Test void copiaPlantillaSinConfiguracionYConservaCambiosAlReiniciar() throws Exception {
-        Path archivo=temporal.resolve("farmacia-pos/farmacia.sqlite");
-        byte[] plantilla;
-        try(java.io.InputStream in=getClass().getResourceAsStream("/database/farmacia-ejemplo.db")) {
-            assertNotNull(in);
-            java.io.ByteArrayOutputStream out=new java.io.ByteArrayOutputStream();
-            byte[] buffer=new byte[4096]; int leidos;
-            while((leidos=in.read(buffer))!=-1) out.write(buffer,0,leidos);
-            plantilla=out.toByteArray();
-        }
-        Conexion.initialize();
-        assertArrayEquals(plantilla,Files.readAllBytes(archivo));
-        try(Connection c=Conexion.open(); Statement s=c.createStatement()) {
-            s.executeUpdate("UPDATE productos SET nombre_comercial='Cambio local' WHERE id_producto=1");
-        }
-        byte[] modificada=Files.readAllBytes(archivo);
-        Conexion.initialize();
-        assertArrayEquals(modificada,Files.readAllBytes(archivo));
-        assertArrayEquals(plantilla,Files.readAllBytes(Paths.get("database/farmacia-ejemplo.db")));
-        try(Connection c=Conexion.open(); Statement s=c.createStatement();
-            ResultSet r=s.executeQuery("SELECT nombre_comercial FROM productos WHERE id_producto=1")) {
-            assertTrue(r.next()); assertEquals("Cambio local",r.getString(1));
-        }
-    }
-    @Test void noReemplazaCopiaLocalInvalida() throws Exception {
-        Path archivo=temporal.resolve("farmacia-pos/farmacia.sqlite");
-        Files.createDirectories(archivo.getParent());
-        Files.write(archivo,new byte[]{1,2,3});
+    @Test void exigeRutaConfiguradaSinCrearCopiaLocal() {
         assertThrows(SQLException.class,Conexion::initialize);
-        assertArrayEquals(new byte[]{1,2,3},Files.readAllBytes(archivo));
+        assertFalse(Files.exists(temporal.resolve("farmacia-pos")));
     }
     @Test void rechazaBaseVaciaSinCrearTablas() throws Exception {
         Path archivo=temporal.resolve("vacia.db");

@@ -52,23 +52,6 @@
 
         <finalName>farmaciaPOS</finalName>
 
-        <resources>
-            <resource>
-                <directory>database</directory>
-                <targetPath>database</targetPath>
-                <filtering>false</filtering>
-                <includes><include>farmacia-ejemplo.db</include></includes>
-            </resource>
-        </resources>
-
-        <testResources>
-            <testResource>
-                <directory>database</directory>
-                <targetPath>sql</targetPath>
-                <includes><include>*.sql</include></includes>
-            </testResource>
-        </testResources>
-
         <plugins>
 
             <plugin>
