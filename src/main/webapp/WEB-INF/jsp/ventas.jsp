@@ -43,7 +43,7 @@
         </c:if>
 
         <div class="sale-actions">
-            <span>El total se calcula al registrar.</span>
+            <span>El total se calcula al registrar</span>
             <button class="button primary" type="submit" ${empty medicamentos ? 'disabled' : ''}>Confirmar venta</button>
         </div>
     </form>
