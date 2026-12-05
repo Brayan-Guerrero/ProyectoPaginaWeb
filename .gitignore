@@ -2,11 +2,11 @@
 /respaldo*/
 /privado/
 /farmacia-pos/
-*.db
+/database/*.db
 *.db-*
-*.sqlite
+/database/*.sqlite
 *.sqlite-*
-*.sqlite3
+/database/*.sqlite3
 *.sqlite3-*
 .env
 .env.*
@@ -24,3 +24,12 @@
 /nb-configuration.xml
 .DS_Store
 Thumbs.db
+
+# Archivos locales de NetBeans y temporales
+/nbactions-private.xml
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+/ter
