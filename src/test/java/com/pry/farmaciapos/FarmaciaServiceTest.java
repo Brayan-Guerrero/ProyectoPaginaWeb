@@ -19,6 +19,7 @@ class FarmaciaServiceTest {
     @BeforeEach
     void iniciar() throws Exception {
         System.setProperty("farmacia.db", temporal.resolve("pruebas.sqlite").toString());
+        BasePruebas.crear(temporal.resolve("pruebas.sqlite"));
         Conexion.initialize();
         servicio = new FarmaciaService();
     }

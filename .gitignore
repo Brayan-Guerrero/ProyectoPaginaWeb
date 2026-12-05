@@ -33,3 +33,6 @@ Thumbs.db
 *.swo
 *~
 /ter
+
+# Unica base de ejemplo versionada; las copias de trabajo siguen excluidas.
+!/database/farmacia-ejemplo.db
